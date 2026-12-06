@@ -3,6 +3,7 @@ set -euo pipefail
 
 readonly MINIMUM_JAVA_VERSION=17
 readonly PROJECT_DIRECTORY="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readonly GRADLE_BUILD_FILE="$PROJECT_DIRECTORY/build.gradle.kts"
 readonly JDK_SEARCH_DIRECTORIES=(
     "$HOME/.jdks"
     "$HOME/.sdkman/candidates/java"
@@ -120,10 +121,34 @@ resolve_java_home() {
     ask_for_java_home
 }
 
+current_plugin_version() {
+    sed -nE 's/^version = "([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' "$GRADLE_BUILD_FILE"
+}
+
+next_patch_version() {
+    local major minor patch
+    IFS=. read -r major minor patch <<< "$1"
+    echo "$major.$minor.$((patch + 1))"
+}
+
+bump_plugin_version() {
+    local current_version next_version
+    current_version="$(current_plugin_version)"
+    if [[ -z "$current_version" ]]; then
+        echo "Could not find a major.minor.patch version in $GRADLE_BUILD_FILE" >&2
+        exit 1
+    fi
+    next_version="$(next_patch_version "$current_version")"
+    sed -i -E "s/^version = \"$current_version\"$/version = \"$next_version\"/" "$GRADLE_BUILD_FILE"
+    echo "Plugin version updated: $current_version -> $next_version"
+}
+
 JAVA_HOME="$(resolve_java_home)"
 export JAVA_HOME
 echo "Using Java $(java_major_version "$JAVA_HOME") at $JAVA_HOME"
 
+bump_plugin_version
+
 cd "$PROJECT_DIRECTORY"
 ./gradlew buildPlugin "$@"
-echo "Plugin built: $(ls "$PROJECT_DIRECTORY"/build/distributions/*.zip)"
+echo "Plugin built: $(ls "$PROJECT_DIRECTORY"/build/distributions/*-"$(current_plugin_version)".zip)"

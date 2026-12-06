@@ -16,11 +16,14 @@ import com.intellij.ui.JBColor
 import com.intellij.ui.components.JBTextArea
 import com.intellij.util.ui.JBUI
 import com.moiseskerschner.mkformat.MkFileType
+import java.awt.BorderLayout
 import java.awt.Dimension
+import java.awt.FlowLayout
 import java.awt.KeyboardFocusManager
 import java.awt.KeyEventDispatcher
 import java.awt.datatransfer.StringSelection
 import java.awt.event.KeyEvent
+import javax.swing.JPanel
 import javax.swing.JScrollPane
 
 class AddCommentInlineAction : AnAction() {
@@ -58,14 +61,18 @@ class AddCommentInlineAction : AnAction() {
             JBUI.Borders.empty(2)
         )
 
+        val resizeGrip = MkResizeGrip()
+        val content = buildPopupContent(scrollPane, resizeGrip)
+
         val popup = JBPopupFactory.getInstance()
-            .createComponentPopupBuilder(scrollPane, textArea)
+            .createComponentPopupBuilder(content, textArea)
             .setRequestFocus(true)
             .setCancelKeyEnabled(false)
             .setCancelOnWindowDeactivation(false)
             .setCancelOnClickOutside(false)
             .setResizable(true)
             .createPopup()
+        resizeGrip.attachTo(popup)
 
         val dispatcher = KeyEventDispatcher { event ->
             if (event.id != KeyEvent.KEY_PRESSED) return@KeyEventDispatcher false
@@ -139,6 +146,16 @@ val formatted = MkCommentFormatter.format(displayPath, vFile.name, manager.getCo
         editor.caretModel.moveToOffset(selectionStart)
         popup.showInBestPositionFor(editor)
         editor.caretModel.moveToOffset(savedOffset)
+    }
+
+    private fun buildPopupContent(scrollPane: JScrollPane, resizeGrip: MkResizeGrip): JPanel {
+        val gripRow = JPanel(FlowLayout(FlowLayout.RIGHT, 0, 0))
+        gripRow.isOpaque = false
+        gripRow.add(resizeGrip)
+        val content = JPanel(BorderLayout())
+        content.add(scrollPane, BorderLayout.CENTER)
+        content.add(gripRow, BorderLayout.SOUTH)
+        return content
     }
 
     private fun sendToClaudeSession(editor: Editor, formatted: String): Boolean {
