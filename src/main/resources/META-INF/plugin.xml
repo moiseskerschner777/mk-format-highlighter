@@ -41,6 +41,17 @@
     </extensions>
 
     <actions>
+        <group id="MkFormat.ToolsMenu" text="mk-format" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="MkFormat.ToggleClaudeTerminalSending"
+                    class="com.moiseskerschner.mkformat.comments.ToggleClaudeTerminalSendingAction"
+                    text="Send Comments to Claude Terminal"
+                    description="Send stacked mk comments to the terminal tab running Claude Code when a comment is added"/>
+            <action id="MkFormat.ShowCapabilities"
+                    class="com.moiseskerschner.mkformat.help.ShowMkCapabilitiesAction"
+                    text="Editor Capabilities"
+                    description="Show what the mk-format editor can do"/>
+        </group>
         <action id="MkComments.LogComments" class="com.moiseskerschner.mkformat.comments.LogCommentsAction"
                 text="Log mk Comments" description="Log all stacked mk comments">
             <add-to-group group-id="ToolsMenu" anchor="last"/>

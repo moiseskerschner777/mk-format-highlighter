@@ -159,8 +159,10 @@ val formatted = MkCommentFormatter.format(displayPath, vFile.name, manager.getCo
     }
 
     private fun sendToClaudeSession(editor: Editor, formatted: String): Boolean {
-        val terminalTabName = MkSessionHeader.terminalTabName(editor.document.text) ?: return false
+        if (!MkCommentSettings.getInstance().sendsCommentsToClaudeTerminal) return false
         val project = editor.project ?: return false
+        val terminalTabName = MkSessionHeader.terminalTabName(editor.document.text)
+            ?: MkClaudeTerminalSender.CLAUDE_TAB_NAME
         return MkClaudeTerminalSender.send(project, terminalTabName, formatted)
     }
 

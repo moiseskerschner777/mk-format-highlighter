@@ -1,0 +1,51 @@
+<html>
+<body>
+
+<h2>Outline highlighting</h2>
+<ul>
+    <li>Every line of a <code>.mk</code> file is colored by its indentation depth: 4 spaces per level, 7 colors (depth 0 to 6, deeper lines reuse the last color).</li>
+    <li>Parent lines are shown in bold. A line is a parent when it ends with <code>:</code> or with exactly three trailing spaces.</li>
+    <li>An inline label is also bold: up to four words followed by <code>: </code> and more text on the same line, as in <code>status: done</code>.</li>
+    <li>A sentence that wraps with a trailing comma into a parent line is bold as a whole.</li>
+    <li>Colors are changed in <b>Settings &gt; Editor &gt; Color Scheme &gt; mk-format</b>.</li>
+</ul>
+
+<h2>Navigation</h2>
+<ul>
+    <li><b>Structure view</b> (Alt+7 or Ctrl+F12) lists the parent lines as a tree and follows the caret.</li>
+    <li><b>Folding</b>: every parent line that has children can be collapsed from the gutter.</li>
+</ul>
+
+<h2>Editing support</h2>
+<ul>
+    <li><b>Spell checking</b> runs on the text of every line.</li>
+    <li><b>Trailing spaces</b>: the three spaces that mark a parent line are kept when the IDE strips trailing spaces on save.</li>
+</ul>
+
+<h2>Comments</h2>
+<ul>
+    <li>Select text and press <b>Ctrl+Alt+Shift+A</b>, or right-click and choose <b>Add Comment</b>.</li>
+    <li>In the popup: <b>Enter</b> saves the comment, <b>Shift+Enter</b> adds a line, <b>Tab</b> and <b>Shift+Tab</b> indent and unindent, <b>Esc</b> cancels. Drag the grip in the bottom-right corner to resize it.</li>
+    <li>Commented lines get a balloon icon in the gutter.</li>
+    <li>A bar on top of the editor shows how many comments are stacked. Click the count to preview them and remove one, <b>Copy</b> to copy them all, the cross to clear them.</li>
+    <li>Every saved comment copies the whole stack to the clipboard, formatted with the file path, line number, selected text and your request.</li>
+    <li>Comments are kept per file and come back after the IDE restarts.</li>
+</ul>
+
+<h2>Send comments to Claude Code (off by default)</h2>
+<ul>
+    <li>Turn it on in <b>Tools &gt; mk-format &gt; Send Comments to Claude Terminal</b>.</li>
+    <li>When on, saving a comment also pastes the stack into the IDE terminal tab running Claude Code, submits it, and clears the stack.</li>
+    <li>The Claude tab is the first terminal tab whose title contains <code>claude</code> or starts with the Claude Code status glyph. Nothing has to be added to the file.</li>
+    <li>To target another tab, make the first non-blank line of the file <code>session: part of the tab title</code>.</li>
+    <li>When no tab matches, a notification is shown and the comments stay stacked and on the clipboard.</li>
+</ul>
+
+<h2>Menu</h2>
+<ul>
+    <li><b>Tools &gt; mk-format &gt; Send Comments to Claude Terminal</b>: turns the Claude Code sending on or off.</li>
+    <li><b>Tools &gt; mk-format &gt; Editor Capabilities</b>: opens this guide.</li>
+</ul>
+
+</body>
+</html>
